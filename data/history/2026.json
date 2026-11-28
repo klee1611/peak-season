@@ -2978,6 +2978,12 @@
     "stage": "peak"
    }
   },
+  "arnold-arboretum": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
   "brooklyn-botanic-garden": {
    "maple": {
     "reports": 1,
@@ -2988,12 +2994,6 @@
    "maple": {
     "reports": 4,
     "stage": "turning"
-   }
-  },
-  "fushoushan-farm": {
-   "maple": {
-    "reports": 1,
-    "stage": "not_enough_reports"
    }
   },
   "kew-gardens": {
@@ -3044,14 +3044,14 @@
     "stage": "peak"
    }
   },
-  "tidal-basin": {
-   "sakura": {
+  "westonbirt-arboretum": {
+   "maple": {
     "reports": 1,
     "stage": "not_enough_reports"
    }
   },
-  "westonbirt-arboretum": {
-   "maple": {
+  "yeouido": {
+   "sakura": {
     "reports": 1,
     "stage": "not_enough_reports"
    }
