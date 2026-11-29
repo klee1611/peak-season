@@ -3056,5 +3056,79 @@
     "stage": "not_enough_reports"
    }
   }
+ },
+ "2026-11-29": {
+  "arashiyama": {
+   "maple": {
+    "reports": 2,
+    "stage": "peak"
+   }
+  },
+  "arnold-arboretum": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "brooklyn-botanic-garden": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "central-park": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "mount-royal-park": {
+   "maple": {
+    "reports": 4,
+    "stage": "peak"
+   }
+  },
+  "mount-takao": {
+   "maple": {
+    "reports": 5,
+    "stage": "peak"
+   }
+  },
+  "mount-wilson": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "philosopher-s-path": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "shinjuku-gyoen": {
+   "maple": {
+    "reports": 2,
+    "stage": "peak"
+   }
+  },
+  "t-fuku-ji": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "ueno-park": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "yeouido": {
+   "sakura": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  }
  }
 }
