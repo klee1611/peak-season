@@ -3078,19 +3078,19 @@
   },
   "central-park": {
    "maple": {
+    "reports": 3,
+    "stage": "turning"
+   }
+  },
+  "kew-gardens": {
+   "maple": {
     "reports": 1,
     "stage": "not_enough_reports"
    }
   },
-  "mount-royal-park": {
-   "maple": {
-    "reports": 4,
-    "stage": "peak"
-   }
-  },
   "mount-takao": {
    "maple": {
-    "reports": 5,
+    "reports": 2,
     "stage": "peak"
    }
   },
@@ -3108,20 +3108,26 @@
   },
   "shinjuku-gyoen": {
    "maple": {
-    "reports": 2,
+    "reports": 3,
     "stage": "peak"
+   }
+  },
+  "stanley-park": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
    }
   },
   "t-fuku-ji": {
    "maple": {
-    "reports": 1,
-    "stage": "not_enough_reports"
+    "reports": 2,
+    "stage": "peak"
    }
   },
   "ueno-park": {
    "maple": {
-    "reports": 1,
-    "stage": "not_enough_reports"
+    "reports": 2,
+    "stage": "peak"
    }
   },
   "yeouido": {
