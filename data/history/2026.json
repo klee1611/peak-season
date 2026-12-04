@@ -3378,5 +3378,43 @@
     "stage": "peak"
    }
   }
+ },
+ "2026-12-04": {
+  "arashiyama": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "brooklyn-botanic-garden": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "kew-gardens": {
+   "maple": {
+    "reports": 2,
+    "stage": "peak"
+   }
+  },
+  "philosopher-s-path": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "shinjuku-gyoen": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "ueno-park": {
+   "maple": {
+    "reports": 4,
+    "stage": "peak"
+   }
+  }
  }
 }
