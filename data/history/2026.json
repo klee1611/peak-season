@@ -3480,5 +3480,43 @@
     "stage": "peak"
    }
   }
+ },
+ "2026-12-07": {
+  "arnold-arboretum": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "brooklyn-botanic-garden": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "central-park": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "kew-gardens": {
+   "maple": {
+    "reports": 2,
+    "stage": "peak"
+   }
+  },
+  "shinjuku-gyoen": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "ueno-park": {
+   "maple": {
+    "reports": 2,
+    "stage": "peak"
+   }
+  }
  }
 }
