@@ -1,37 +1,34 @@
 {
   "classification": {
-    "candidates_uncached": 107,
-    "cells_classified_this_run": 31,
-    "classified_this_run": 43,
-    "latency_s_max": 67.15,
-    "latency_s_median": 43.23,
-    "planned": 43,
-    "skipped_for_next_run": 64
+    "candidates_uncached": 56,
+    "cells_classified_this_run": 28,
+    "classified_this_run": 36,
+    "latency_s_max": 49.97,
+    "latency_s_median": 29.6,
+    "planned": 36,
+    "skipped_for_next_run": 20
   },
-  "duration_s": 3201.2,
+  "duration_s": 2421.8,
   "files_changed": [
     "index.json",
-    "shards/9q.json",
     "shards/9v.json",
-    "shards/9y.json",
-    "shards/d5.json",
+    "shards/c2.json",
+    "shards/c3.json",
+    "shards/cb.json",
     "shards/dh.json",
     "shards/dj.json",
-    "shards/dn.json",
+    "shards/dp.json",
+    "shards/dq.json",
     "shards/dr.json",
-    "shards/dx.json",
-    "shards/ez.json",
     "shards/f2.json",
-    "shards/gc.json",
+    "shards/r1.json",
+    "shards/r3.json",
     "shards/rb.json",
-    "shards/rc.json",
     "shards/sp.json",
-    "shards/sq.json",
-    "shards/sr.json",
-    "shards/sx.json",
+    "shards/u0.json",
+    "shards/u1.json",
     "shards/u2.json",
     "shards/ws.json",
-    "shards/wy.json",
     "shards/xn.json"
   ],
   "history_changed": true,
@@ -39,35 +36,35 @@
   "pages_changed": 132,
   "serpapi": {
     "allowed": 10,
-    "cached": 20,
-    "calls": 6,
-    "planned": 26,
-    "searches_left_at_start": 196,
+    "cached": 15,
+    "calls": 9,
+    "planned": 24,
+    "searches_left_at_start": 190,
     "skipped_for_budget": 0,
-    "text_reports": 121,
-    "text_reports_with_stage": 16
+    "text_reports": 116,
+    "text_reports_with_stage": 10
   },
-  "started_at": "2026-12-16T15:23:54Z",
+  "started_at": "2026-12-16T23:04:24Z",
   "targets": {
     "maple": {
       "annotation_signals": 15,
-      "cells_exported": 242,
-      "cells_seen": 542,
-      "cells_with_stage": 41,
+      "cells_exported": 235,
+      "cells_seen": 564,
+      "cells_with_stage": 43,
       "go_now_cells": 15,
-      "observations_fetched": 1124,
-      "reports_usable": 1082,
-      "with_displayable_photo": 987
+      "observations_fetched": 1157,
+      "reports_usable": 1115,
+      "with_displayable_photo": 1018
     },
     "sakura": {
       "annotation_signals": 0,
       "cells_exported": 13,
-      "cells_seen": 41,
+      "cells_seen": 43,
       "cells_with_stage": 2,
       "go_now_cells": 2,
-      "observations_fetched": 68,
-      "reports_usable": 66,
-      "with_displayable_photo": 56
+      "observations_fetched": 71,
+      "reports_usable": 69,
+      "with_displayable_photo": 58
     }
   }
 }
