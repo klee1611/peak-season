@@ -3756,12 +3756,16 @@
    "maple": {
     "reports": 1,
     "stage": "not_enough_reports"
+   },
+   "sakura": {
+    "reports": 1,
+    "stage": "not_enough_reports"
    }
   },
   "brooklyn-botanic-garden": {
    "sakura": {
-    "reports": 1,
-    "stage": "not_enough_reports"
+    "reports": 2,
+    "stage": "full_bloom"
    }
   },
   "central-park": {
