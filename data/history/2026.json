@@ -3964,8 +3964,8 @@
   },
   "brooklyn-botanic-garden": {
    "sakura": {
-    "reports": 2,
-    "stage": "full_bloom"
+    "reports": 1,
+    "stage": "not_enough_reports"
    }
   },
   "central-park": {
@@ -4006,12 +4006,6 @@
    "sakura": {
     "reports": 2,
     "stage": "first_bloom"
-   }
-  },
-  "stanley-park": {
-   "maple": {
-    "reports": 1,
-    "stage": "not_enough_reports"
    }
   },
   "t-fuku-ji": {
