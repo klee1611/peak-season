@@ -3954,5 +3954,83 @@
     "stage": "not_enough_reports"
    }
   }
+ },
+ "2026-12-19": {
+  "arnold-arboretum": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "brooklyn-botanic-garden": {
+   "sakura": {
+    "reports": 2,
+    "stage": "full_bloom"
+   }
+  },
+  "central-park": {
+   "maple": {
+    "reports": 2,
+    "stage": "peak"
+   }
+  },
+  "fushoushan-farm": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "mount-royal-park": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "mount-takao": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "philosopher-s-path": {
+   "maple": {
+    "reports": 2,
+    "stage": "past_peak"
+   }
+  },
+  "shinjuku-gyoen": {
+   "maple": {
+    "reports": 2,
+    "stage": "peak"
+   },
+   "sakura": {
+    "reports": 2,
+    "stage": "first_bloom"
+   }
+  },
+  "stanley-park": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "t-fuku-ji": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "ueno-park": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "wuling-farm": {
+   "sakura": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  }
  }
 }
