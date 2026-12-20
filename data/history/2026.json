@@ -4028,12 +4028,6 @@
   }
  },
  "2026-12-20": {
-  "arnold-arboretum": {
-   "maple": {
-    "reports": 1,
-    "stage": "not_enough_reports"
-   }
-  },
   "brooklyn-botanic-garden": {
    "sakura": {
     "reports": 2,
@@ -4042,11 +4036,23 @@
   },
   "central-park": {
    "maple": {
-    "reports": 2,
-    "stage": "peak"
+    "reports": 1,
+    "stage": "not_enough_reports"
    }
   },
   "fushoushan-farm": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "high-park": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "mount-royal-park": {
    "maple": {
     "reports": 1,
     "stage": "not_enough_reports"
