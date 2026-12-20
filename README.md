@@ -18,6 +18,11 @@ https://github.com/user-attachments/assets/53d83446-c5e5-4a5c-b9e7-df35e5553344
 - **Runs at $0/month:** a static site plus a scheduled GitHub Actions job. No servers, no
   database, no paid APIs required.
 
+## My Role
+
+Peak Season is a solo project, built end to end by one person: the overall design, the data
+ingestion pipeline, scoring/aggregation and evaluation, the frontend dashboard, and deployment.
+
 ## How it works
 
 ```
@@ -152,6 +157,7 @@ The challenge closed on Oct 11, 2026. Commits since then, apart from the schedul
 - **Oct 25:** Security hardening (API keys kept out of error messages, `certifi` update, GitHub
   Actions pinned to commit SHAs, Ollama installed from a hash-checked release, tighter CSP).
 - **Oct 25:** Demo video and the `demo/` scripts that build it, embedded in this README.
+- **Dec 20:** Added a "My Role" section to this README.
 
 ## License
 
