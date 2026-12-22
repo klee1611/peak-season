@@ -30,7 +30,7 @@ Built for the DEV **Hacktoberfest Open-Source AI Challenge, Week 1: "Touch Grass
 5. A one-line recommendation at the top, e.g. "Peak colour 40 km away at X. 9 reports in the last 3 days. Go this weekend."
 6. A visible "Last updated" time, so users know how fresh the data is.
 
-The screen should be the shortest part of the experience: decide, tap Directions, go. No feeds, no infinite scroll, no accounts. Mobile-first layout. UI text is English for the MVP, but all strings live in one dictionary in `app.js` so translations (Japanese, Korean, Traditional Chinese, ...) can be added later.
+The screen should be the shortest part of the experience: decide, tap Directions, go. No feeds, no infinite scroll, no accounts. Mobile-first layout. UI text is English for the MVP, but all strings live in one dictionary in `app.js` so translations (Japanese, Korean, Traditional Chinese, ...) can be added later. Two deliberate exceptions, one dictionary each: the generated static pages (spots, spot index) take their strings from `TEXT` in `peakseason/pages.py`, and the analytics consent banner, which every page loads, keeps its strings in `site/consent.js` (because `app.js` runs the home-page app on load and cannot be included on other pages). A new UI language must be added to all three.
 
 ### Non-goals for MVP
 
