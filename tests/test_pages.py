@@ -1,3 +1,5 @@
+import base64
+import hashlib
 import json
 import re
 
@@ -105,3 +107,63 @@ def test_spots_json_feeds_the_place_picker(site):
     arashiyama = next(s for s in spots if s["id"] == "arashiyama")
     assert arashiyama["local_name"] == "嵐山"
     assert (arashiyama["lat"], arashiyama["lng"]) == ARASHIYAMA
+
+
+# Google Analytics 4 on every page.
+GA_ID = "G-QYPE7PR1CN"
+GTAG_SRC = f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>'
+
+
+def head_of(text):
+    head, sep, _ = text.partition("</head>")
+    assert sep, "page has no </head>"
+    return head
+
+
+def assert_tracked_once(text):
+    assert text.count(GA_ID) == 2  # the loader URL and gtag('config', ...)
+    assert text.count(GTAG_SRC) == 1 and text.count(pages.GTAG) == 1
+    assert pages.GTAG in head_of(text)
+
+
+def test_generated_pages_carry_ga4_tag_in_every_language(site):
+    pages.write_pages(site)
+    for lang in pages.LANGS:
+        for rel in ("spots/index.html", "spots/arashiyama/index.html"):
+            assert_tracked_once(read(site, pages.folder(lang) + rel))
+
+
+def test_language_homes_keep_the_template_ga4_tag(site):
+    pages.write_pages(site)
+    pages.write_pages(site)  # regenerating must not drop or duplicate it
+    for lang in pages.LANGS:
+        home = read(site, f"{pages.folder(lang)}index.html")
+        assert_tracked_once(home)
+        # The tag sits outside the block that regeneration rewrites.
+        assert GA_ID not in pages.HOME_BLOCK.search(home).group(0)
+
+
+def test_every_committed_html_page_has_ga4_tag_once():
+    files = sorted((ROOT / "site").rglob("*.html"))
+    assert len(files) > 100
+    for f in files:
+        assert_tracked_once(f.read_text(encoding="utf-8"))
+
+
+def csp_directives():
+    headers = (ROOT / "site" / "_headers").read_text(encoding="utf-8")
+    csp = re.search(r"Content-Security-Policy: (.+)", headers).group(1)
+    return {d.split()[0]: d.split()[1:] for d in csp.split(";") if d.strip()}
+
+
+def test_csp_allows_ga4():
+    csp = csp_directives()
+    assert "https://www.googletagmanager.com" in csp["script-src"]
+    assert "'unsafe-inline'" not in csp["script-src"]
+    # The inline gtag() bootstrap is allowed by hash, so its text must match the CSP exactly.
+    inline = re.search(r"<script>(.*?)</script>", pages.GTAG, re.DOTALL).group(1)
+    digest = base64.b64encode(hashlib.sha256(inline.encode()).digest()).decode()
+    assert f"'sha256-{digest}'" in csp["script-src"]
+    for host in ("https://*.google-analytics.com", "https://*.analytics.google.com"):
+        assert host in csp["connect-src"]
+    assert "https://*.google-analytics.com" in csp["img-src"]

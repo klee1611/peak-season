@@ -84,4 +84,6 @@ def test_csp_img_src_matches_thumb_hosts():
     headers = (ROOT / "site" / "_headers").read_text(encoding="utf-8")
     img_src = re.search(r"img-src ([^;]+);", headers).group(1).split()
     allowed = {u.removeprefix("https://") for u in img_src if u.startswith("https://")}
-    assert allowed == set(export.THUMB_HOSTS)
+    # Besides thumbnail hosts, only Google Analytics' beacon hosts (see test_pages.py).
+    analytics = {"*.google-analytics.com", "www.googletagmanager.com"}
+    assert allowed == set(export.THUMB_HOSTS) | analytics

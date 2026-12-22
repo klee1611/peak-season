@@ -154,6 +154,8 @@ The challenge closed on Oct 11, 2026. Commits since then, apart from the schedul
 - **Oct 25:** Security hardening (API keys kept out of error messages, `certifi` update, GitHub
   Actions pinned to commit SHAs, Ollama installed from a hash-checked release, tighter CSP).
 - **Oct 25:** Demo video and the `demo/` scripts that build it, embedded in this README.
+- **Dec 22:** Added Google Analytics 4 visit tracking to all pages (and the CSP and privacy text
+  updated accordingly).
 
 ## License
 

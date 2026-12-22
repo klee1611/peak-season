@@ -260,12 +260,27 @@ def head(title: str, desc: str, url: str, alts: list[tuple[str, str]], site_url:
   <meta name="twitter:card" content="summary_large_image">"""
 
 
+# Google Analytics 4, identical to the tag in site/index.html, site/404.html and
+# site/about/index.html. The inline script's sha256 is allowed in the CSP (site/_headers), so
+# its text must stay byte-for-byte the same everywhere (tests check this).
+GA_MEASUREMENT_ID = "G-QYPE7PR1CN"
+GTAG = f"""  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('js', new Date());
+    gtag('config', '{GA_MEASUREMENT_ID}');
+  </script>"""
+
+
 def page(lang: str, head_html: str, body: str, ld: dict) -> str:
     return f"""<!doctype html>
 <html lang="{esc(lang)}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+{GTAG}
 {head_html}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">

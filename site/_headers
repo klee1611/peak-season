@@ -5,4 +5,4 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   Permissions-Policy: geolocation=(self), camera=(), microphone=()
-  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://inaturalist-open-data.s3.amazonaws.com https://static.inaturalist.org https://*.google-analytics.com https://www.googletagmanager.com; script-src 'self' https://www.googletagmanager.com 'sha256-/VLbU/0UoKHQqG6aw1JvP/YSei27DkfSwDZiUL1aHf4='; style-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
