@@ -113,7 +113,8 @@ GitHub disables scheduled workflows in public repos after 60 days without reposi
 - Place names are cleaned so that street addresses and postcodes never reach the UI.
 - Only official, documented APIs are used (iNaturalist API, SerpApi). No scraping of closed
   platforms.
-- The site loads no third-party scripts, fonts or trackers.
+- The site uses no third-party fonts or frameworks. It loads Google Analytics (GA4), which sets
+  cookies, to measure traffic.
 
 **Known limit:** several photos from the same person count as several reports (often one tree
 photographed a few times), so one account can make a place show a stage. Gemma still has to
@@ -154,6 +155,8 @@ The challenge closed on Oct 11, 2026. Commits since then, apart from the schedul
 - **Oct 25:** Security hardening (API keys kept out of error messages, `certifi` update, GitHub
   Actions pinned to commit SHAs, Ollama installed from a hash-checked release, tighter CSP).
 - **Oct 25:** Demo video and the `demo/` scripts that build it, embedded in this README.
+- **Dec 22:** Added Google Analytics 4 visit tracking to all pages (and the CSP and privacy text
+  updated accordingly).
 
 ## License
 

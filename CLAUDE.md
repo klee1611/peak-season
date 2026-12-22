@@ -30,7 +30,7 @@ Built for the DEV **Hacktoberfest Open-Source AI Challenge, Week 1: "Touch Grass
 5. A one-line recommendation at the top, e.g. "Peak colour 40 km away at X. 9 reports in the last 3 days. Go this weekend."
 6. A visible "Last updated" time, so users know how fresh the data is.
 
-The screen should be the shortest part of the experience: decide, tap Directions, go. No feeds, no infinite scroll, no accounts. Mobile-first layout. UI text is English for the MVP, but all strings live in one dictionary in `app.js` so translations (Japanese, Korean, Traditional Chinese, ...) can be added later.
+The screen should be the shortest part of the experience: decide, tap Directions, go. No feeds, no infinite scroll, no accounts. Mobile-first layout. UI text is English for the MVP, but all strings live in one dictionary in `app.js` so translations (Japanese, Korean, Traditional Chinese, ...) can be added later. Two deliberate exceptions, one dictionary each: the generated static pages (spots, spot index) take their strings from `TEXT` in `peakseason/pages.py`, and the analytics consent banner, which every page loads, keeps its strings in `site/consent.js` (because `app.js` runs the home-page app on load and cannot be included on other pages). A new UI language must be added to all three.
 
 ### Non-goals for MVP
 
@@ -148,7 +148,7 @@ A free runner cannot classify every photo in the world. Ingest must spend `MAX_P
 - **Tooling:** uv for dependencies, ruff for lint and format, pytest.
 - **Model:** Gemma (multimodal, multilingual) via Ollama. Default tag `gemma3:4b`; check the Ollama library for the newest multimodal Gemma and make the tag configurable via `MODEL_NAME`.
 - **Model client:** talk to Ollama through its OpenAI-compatible endpoint so the provider can be swapped by changing `MODEL_BASE_URL`.
-- **Site:** static `site/` folder: `index.html`, vanilla JS, CSS. No build step, no framework, no map library, no third-party scripts. Geohash encoding/neighbours and haversine distance are implemented in a few lines of JS. Navigation is handed off to the user's own map app via the directions URLs above.
+- **Site:** static `site/` folder: `index.html`, vanilla JS, CSS. No build step, no framework, no map library, no third-party scripts (exception: since Dec 22, 2026, Google Analytics 4 runs on every page for traffic measurement; it is the only third-party script, is intentional, and must not be removed). Geohash encoding/neighbours and haversine distance are implemented in a few lines of JS. Navigation is handed off to the user's own map app via the directions URLs above.
 - **Hosting:** Cloudflare Pages via Git integration: connect the GitHub repo, no build command, output directory `site`. Every commit to the main branch deploys automatically. The site is plain static files, so it can move to GitHub Pages, Netlify, or Vercel without code changes.
 - **Scheduler/compute:** GitHub Actions (see "The ingest workflow").
 
