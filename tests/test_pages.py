@@ -111,7 +111,11 @@ def test_spots_json_feeds_the_place_picker(site):
 
 # Google Analytics 4 on every page.
 GA_ID = "G-QYPE7PR1CN"
-GTAG_SRC = f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>'
+CONSENT_SRC = f'<script src="/consent.js" data-ga="{GA_ID}" defer></script>'
+DENIED = (
+    "gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', "
+    "ad_user_data: 'denied', ad_personalization: 'denied'});"
+)
 
 
 def head_of(text):
@@ -121,8 +125,10 @@ def head_of(text):
 
 
 def assert_tracked_once(text):
-    assert text.count(GA_ID) == 2  # the loader URL and gtag('config', ...)
-    assert text.count(GTAG_SRC) == 1 and text.count(pages.GTAG) == 1
+    assert text.count(GA_ID) == 2  # consent.js's data-ga and gtag('config', ...)
+    assert text.count(CONSENT_SRC) == 1 and text.count(pages.GTAG) == 1
+    # No page loads gtag.js itself: only /consent.js does, after the visitor clicks Allow.
+    assert "googletagmanager.com/gtag/js" not in text
     assert pages.GTAG in head_of(text)
 
 
@@ -167,3 +173,18 @@ def test_csp_allows_ga4():
     for host in ("https://*.google-analytics.com", "https://*.analytics.google.com"):
         assert host in csp["connect-src"]
     assert "https://*.google-analytics.com" in csp["img-src"]
+
+
+def test_ga4_consent_defaults_to_denied_before_config():
+    assert DENIED in pages.GTAG
+    assert pages.GTAG.index(DENIED) < pages.GTAG.index("gtag('config'")
+
+
+def test_consent_script_loads_gtag_only_after_allow():
+    js = (ROOT / "site" / "consent.js").read_text(encoding="utf-8")
+    assert js.count("googletagmanager.com/gtag/js") == 1
+    grant = js[js.index("function grant()") : js.index("function revoke()")]
+    assert "googletagmanager.com/gtag/js" in grant  # the loader lives only in grant()
+    assert 'analytics_storage: "granted"' in grant
+    for lang in ("en", "ja", "ko", "zh-TW"):  # one string set per site language
+        assert f"{lang}: {{" in js or f'"{lang}": {{' in js

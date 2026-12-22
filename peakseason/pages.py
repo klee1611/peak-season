@@ -260,18 +260,21 @@ def head(title: str, desc: str, url: str, alts: list[tuple[str, str]], site_url:
   <meta name="twitter:card" content="summary_large_image">"""
 
 
-# Google Analytics 4, identical to the tag in site/index.html, site/404.html and
-# site/about/index.html. The inline script's sha256 is allowed in the CSP (site/_headers), so
-# its text must stay byte-for-byte the same everywhere (tests check this).
+# Google Analytics 4, identical in every page (generated ones here; site/index.html, site/404.html
+# and site/about/index.html by hand). Every consent type starts "denied", and gtag.js is loaded only
+# by /consent.js after the visitor clicks Allow, so nothing reaches Google before opt-in (EU/UK
+# ePrivacy and GDPR). The inline script's sha256 is allowed in the CSP (site/_headers), so its
+# text must stay byte-for-byte the same everywhere (tests check this).
 GA_MEASUREMENT_ID = "G-QYPE7PR1CN"
-GTAG = f"""  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>
+GTAG = f"""  <!-- Google tag (gtag.js), loaded only after consent -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
+    gtag('consent', 'default', {{analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'}});
     gtag('js', new Date());
     gtag('config', '{GA_MEASUREMENT_ID}');
-  </script>"""
+  </script>
+  <script src="/consent.js" data-ga="{GA_MEASUREMENT_ID}" defer></script>"""
 
 
 def page(lang: str, head_html: str, body: str, ld: dict) -> str:
