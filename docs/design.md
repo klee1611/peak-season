@@ -1,8 +1,29 @@
 # Peak Season: Design
 
-Status: validated in brainstorming on 2026-10-09 (Fri evening, Toronto). Deadline: Oct 11, 11:59 PM PDT (Sun Oct 12, 2:59 AM Toronto).
+Status: designed on 2026-10-09 and built Oct 9–11, 2026 for the DEV Hacktoberfest "Touch Grass" challenge; maintained since. §7 (timeline) and the open questions are kept as a historical record.
 
-CLAUDE.md is the product spec. This document records the decisions made on top of it and the agreed build order. Where they differ, this document wins, and CLAUDE.md has been updated to match.
+This document holds the product spec, the design rationale and the decision log. `CLAUDE.md` holds the rules every change must follow and how the code is organised; where they differ, `CLAUDE.md` wins and this document should be updated.
+
+## §0 Product
+
+1. The page asks for the visitor's location (browser geolocation); if they decline, they pick a world city or a famous spot.
+2. It shows the plant(s) of the moment for their area: targets with recent reports nearby, featured one (most `go_now` reports) selected by default. If nothing is in season nearby, it says so plainly and points to the nearest region where something is.
+3. A ranked list of place cards (no map), `go_now` first, then by straight-line distance computed in the browser. Each card: place name, stage badge (maple: Green / Turning / Peak / Past peak, or Not enough reports), distance (km/mi toggle), number of recent reports and how recent, one evidence thumbnail with attribution, and links to the original photos/posts.
+4. Directions buttons open the visitor's own map app with free URLs (no API key): `https://www.google.com/maps/dir/?api=1&destination=…`, `https://maps.apple.com/?daddr=…`, `https://www.openstreetmap.org/directions?to=…`.
+5. A one-line recommendation at the top, e.g. "Peak colour 40 km away at X. 9 reports in the last 3 days. Go this weekend."
+6. A visible "Last updated" time.
+
+Static per-spot pages in four languages (`peakseason/pages.py`) give search engines and link previews something to read, since the app itself renders in the browser.
+
+**Locations are derived from data.** Every report is assigned to a geohash-5 cell (about 5 × 5 km); aggregation is per (cell, target). Famous spots (`data/spots.yaml`: `name`, `local_name`, `lat`, `lng`, `country`, `lang`, `known_for`) are used for naming, classification priority and SerpApi queries.
+
+**SerpApi queries** use the target's template for the spot's `lang` (`search_queries` in the target YAML), restricted to the past week, with the matching Google language/region parameters. Result titles and snippets become text reports for the spot's cell, linked to their source; images are never downloaded.
+
+**Model output shapes** (strict JSON):
+- Photo: `{ "is_target_photo": bool, "stage": <stage id>, "progress": 0–1, "confidence": 0–1 }`. Reject photos that don't show the target (selfie with no trees, another species, fruit instead of blossoms).
+- Text (any language): `{ "place": str | null, "stage": <stage id> | null, "confidence": 0–1 }`. Understand informal and local phrasing ("the trees are on fire" = peak; 満開 = full bloom; 見頃 = at its best; 단풍 절정 = peak).
+
+**Not built (idea): nearby outdoor events.** Turn a `go_now` famous spot into an outing with up to 2 outdoor, in-person events within 15 km in the next 7 days (Ticketmaster Discovery API, SerpApi Google Events; same budget and cache rules). Gemma would classify each event as outdoor/in-person; link to the official listing, never copy descriptions.
 
 ## Understanding summary
 
@@ -110,8 +131,8 @@ Shard example (`site/data/shards/dp.json`):
 - Cards sorted by `go_now` first, then stage progress, then `not_enough_reports`, then distance. Each card has a stage badge (text plus colour), distance (km/mi toggle), report count and how recent, one attributed thumbnail, source links, and Google/Apple/OSM Directions buttons.
 - Top line from the best card; "Go this weekend" only if the newest report is under 3 days old, otherwise "Worth a look".
 - Nothing nearby → say so, and point to the nearest gh2 region with `go_now` from `index.json`.
-- All strings in `I18N.en` with a `t(key, vars)` helper; `Intl` for numbers and relative times. "Last updated" from `generated_at`.
-- No third-party scripts or fonts; `textContent` only; lazy images with `referrerpolicy="no-referrer"`; mobile-first; dark mode via `prefers-color-scheme`.
+- All app strings in `I18N` (en, ja, ko, zh-TW) with a `t(key, vars)` helper; `Intl` for numbers and relative times. "Last updated" from `generated_at`.
+- No third-party fonts; the only third-party script is GA4, loaded by `consent.js` after opt-in; `textContent` only; lazy images with `referrerpolicy="no-referrer"`; mobile-first; dark mode via `prefers-color-scheme`.
 - Dev: `?fixtures=1` loads `site/data/fixtures/` (Toronto, Kyoto, Sydney); `?lat=&lng=` overrides location.
 
 ## §5 Workflows and deployment

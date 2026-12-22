@@ -140,15 +140,16 @@ demo/         the demo video: Playwright clips of the live site, captions and ti
 
 - More seasonal moments, each just a YAML file plus a prompt: plum blossoms, tulips, lavender,
   sunflowers, tamaracks, ginkgo (yellow), lupins.
-- More UI languages. English, Japanese, Korean and Traditional Chinese are in; a language is one
-  entry in the `I18N` dictionary in `site/app.js` plus `local_labels` in each target's YAML.
+- More UI languages. English, Japanese, Korean and Traditional Chinese are in; a language is an
+  entry in `I18N` (`site/app.js`), `TEXT` (`peakseason/pages.py`) and `STRINGS`
+  (`site/consent.js`), plus `local_labels` in each target's YAML.
 - "Make a day of it": nearby outdoor events for famous spots (Ticketmaster, SerpApi events).
 - A "data may be stale" notice if the last run is more than 5 days old.
 
 ## Changes after the challenge deadline
 
-The challenge closed on Oct 11, 2026. Commits since then, apart from the scheduled
-`data: ingest run` commits:
+The challenge closed on Oct 11, 2026. The main changes since then are listed below; the git
+log and pull requests have the full history.
 
 - **Oct 25:** UX fixes from a usability audit (empty states that point to the closest peak,
   famous spots in the place picker, Directions above the photo, radius labelled in the chosen
