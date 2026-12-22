@@ -4150,5 +4150,57 @@
     "stage": "not_enough_reports"
    }
   }
+ },
+ "2026-12-22": {
+  "brooklyn-botanic-garden": {
+   "sakura": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "central-park": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   },
+   "sakura": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "high-park": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "mount-royal-park": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "shinjuku-gyoen": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   },
+   "sakura": {
+    "reports": 4,
+    "stage": "full_bloom"
+   }
+  },
+  "t-fuku-ji": {
+   "maple": {
+    "reports": 2,
+    "stage": "peak"
+   }
+  },
+  "ueno-park": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  }
  }
 }
