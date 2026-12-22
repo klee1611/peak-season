@@ -1,5 +1,7 @@
 # Peak Season
 
+[![On GitHub's Eye View](https://img.shields.io/badge/on-GitHub's_Eye_View-39d0ff)](https://johnnythetank.github.io/githubs-eye-view/#layers=nature-peak-season)
+
 **Where nature is at its peak near you, right now.** Autumn leaves, cherry blossoms, and more,
 anywhere in the world.
 
