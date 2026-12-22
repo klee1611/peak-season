@@ -18,7 +18,7 @@ CLAUDE.md is the product spec. This document records the decisions made on top o
 
 1. **Performance:** each shard is ≤200 KB gzipped (hard limit 300 KB raw, enforced in export). The first card renders in ≤2 s on 4G. Ingest finishes in ≤120 min, guaranteed by `CLASSIFY_DEADLINE_MIN`.
 2. **Scale:** any amount of traffic (static files only). Data is a few hundred to a few thousand cells. About 60 Pages builds/month, against a free limit of 500.
-3. **Privacy:** no cookies, analytics, or third-party scripts at launch. Since Dec 22, 2026, Google Analytics 4 counts visits on every page, which sets cookies (see README). Geolocation is used only in the browser. Only CC or public-domain photos show thumbnails; others appear as a link only.
+3. **Privacy:** no cookies, analytics, or third-party scripts at launch. Since Dec 22, 2026, Google Analytics 4 counts visits on every page, but only after the visitor opts in; before that no request goes to Google and no cookie is set (see README). Geolocation is used only in the browser. Only CC or public-domain photos show thumbnails; others appear as a link only.
 4. **Reliability:** best effort. A failed run leaves the last good data live. "Last updated" tells users how fresh the data is.
 5. **Maintenance:** single owner. The only recurring task is re-enabling the scheduled workflow if GitHub disables it after 60 days.
 6. **Validation threshold:** a plant goes live only with ≥70% coarse-stage agreement with iNaturalist annotations on ≥20 photos.
