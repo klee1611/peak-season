@@ -153,7 +153,15 @@ async def run(
     started = time.monotonic()
     now = now or datetime.now(UTC)
     all_targets = load_targets(settings.targets_dir)
-    targets = [t for t in all_targets if not target_filter or t.id == target_filter]
+    if target_filter:
+        # A named target runs even if unvalidated: that is how a new plant is previewed locally.
+        targets = [t for t in all_targets if t.id == target_filter]
+    else:
+        # Unvalidated targets are hidden on the site, so a full (production) run must not spend
+        # model time or SerpApi searches on them.
+        targets = [t for t in all_targets if t.validated]
+        if skipped := [t.id for t in all_targets if not t.validated]:
+            log.info("skipping unvalidated targets: %s (run with --target to preview)", skipped)
     spots = load_spots(settings.spots_path)
     store = Store(settings.sqlite_path)
     stats: dict = {"started_at": export.iso(now), "model": settings.model_name, "targets": {}}
@@ -199,6 +207,11 @@ async def run(
         return 0
 
     covered_ids = set(results)
+    if not target_filter:
+        # Cells of unvalidated targets are dropped, not carried forward, so a demoted target or
+        # committed preview data cannot linger. A validated target that produced no result this
+        # run (e.g. its taxa failed to resolve) keeps its cells until a run succeeds.
+        covered_ids |= {t.id for t in all_targets if not t.validated}
 
     def keep_existing(target_id: str, cell: dict) -> bool:
         """Keep cells outside this run's scope (other targets, or outside the dev bbox)."""

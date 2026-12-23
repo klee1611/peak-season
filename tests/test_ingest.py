@@ -31,6 +31,7 @@ def settings(tmp_path, **kw):
         _env_file=None,
         sqlite_path=tmp_path / "db.sqlite",
         site_data_dir=tmp_path / "out",
+        history_dir=tmp_path / "history",  # never the tracked data/history/
         spots_path=ROOT / "data" / "spots.yaml",
         **kw,
     )
@@ -57,7 +58,7 @@ async def test_full_run_exports_three_countries(tmp_path):
     assert all("maple" in index["shards"][s]["in_season"] for s in ("dp", "xn", "wy"))
 
     targets = json.loads((out / "targets.json").read_text())
-    assert {t["id"] for t in targets["targets"]} == {"maple", "sakura"}
+    assert {"maple", "sakura"} <= {t["id"] for t in targets["targets"]}
 
     stats = json.loads((out / "run_stats.json").read_text())
     assert stats["serpapi"]["skipped"] == "no key"
@@ -107,7 +108,7 @@ async def test_filtered_run_keeps_data_outside_its_scope(tmp_path):
     assert after["shards"] == before["shards"]  # Kyoto/Seoul maples and sakura are kept
 
     targets = json.loads((tmp_path / "out" / "targets.json").read_text())
-    assert {t["id"] for t in targets["targets"]} == {"maple", "sakura"}
+    assert {"maple", "sakura"} <= {t["id"] for t in targets["targets"]}
 
 
 async def test_serpapi_key_reserves_time_for_snippets(tmp_path):
@@ -121,3 +122,102 @@ async def test_serpapi_key_reserves_time_for_snippets(tmp_path):
         text_reserve_min=20,
     )
     assert model.photo_calls == 0
+
+
+async def test_unvalidated_target_costs_nothing_in_a_full_run(tmp_path):
+    """A merged but unvalidated target is hidden on the site, so production must skip it."""
+    from .conftest import fake_inat_handler
+
+    targets_dir = tmp_path / "targets"
+    targets_dir.mkdir()
+    (tmp_path / "prompts").symlink_to(ROOT / "prompts")  # prompt paths are relative to the root
+    for f in (ROOT / "targets").glob("*.yaml"):
+        (targets_dir / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+    draft = (ROOT / "targets" / "maple.yaml").read_text(encoding="utf-8")
+    draft = draft.replace("id: maple", "id: draft", 1)
+    draft = draft.replace("validated: true", "validated: false")
+    (targets_dir / "draft.yaml").write_text(draft, encoding="utf-8")
+
+    s = settings(tmp_path, targets_dir=targets_dir, max_photos_per_run=200)
+    transport = httpx.MockTransport(fake_inat_handler)
+    full, preview = FakeModel(), FakeModel()
+
+    await run(s, now=NOW, model=full, http_transport=transport)
+    stats = json.loads((tmp_path / "out" / "run_stats.json").read_text())
+    assert "draft" not in stats["targets"]
+    assert {"maple", "sakura"} <= set(stats["targets"])
+
+    # Naming it explicitly (the contributor's local preview) still runs it.
+    await run(s, "draft", now=NOW, model=preview, http_transport=transport)
+    stats = json.loads((tmp_path / "out" / "run_stats.json").read_text())
+    assert set(stats["targets"]) == {"draft"}
+    assert preview.photo_calls > 0
+
+
+async def test_demoted_target_cells_are_dropped_by_the_next_full_run(tmp_path):
+    from .conftest import fake_inat_handler
+
+    targets_dir = tmp_path / "targets"
+    targets_dir.mkdir()
+    (tmp_path / "prompts").symlink_to(ROOT / "prompts")
+    for f in (ROOT / "targets").glob("*.yaml"):
+        (targets_dir / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+    # A second validated target on the same taxa, so the fixtures give it cells too.
+    maple = (ROOT / "targets" / "maple.yaml").read_text(encoding="utf-8")
+    draft = targets_dir / "draft.yaml"
+    draft.write_text(maple.replace("id: maple", "id: draft", 1), encoding="utf-8")
+    s = settings(tmp_path, targets_dir=targets_dir, max_photos_per_run=200)
+    transport = httpx.MockTransport(fake_inat_handler)
+
+    def targets_with_cells():
+        shards = (tmp_path / "out" / "shards").glob("*.json")
+        return {t for f in shards for t, c in json.loads(f.read_text())["targets"].items() if c}
+
+    await run(s, now=NOW, model=FakeModel(), http_transport=transport)
+    assert {"maple", "draft"} <= targets_with_cells()
+
+    # Demote it: the next full run skips it and must drop its cells, not carry them forward.
+    text = draft.read_text(encoding="utf-8").replace("validated: true", "validated: false")
+    draft.write_text(text, encoding="utf-8")
+    await run(s, now=NOW, model=FakeModel(), http_transport=transport)
+    assert "draft" not in targets_with_cells()
+    assert "maple" in targets_with_cells()
+    index = json.loads((tmp_path / "out" / "index.json").read_text())
+    assert not any("draft" in sh["in_season"] + sh["go_now"] for sh in index["shards"].values())
+
+
+def test_ingest_tests_never_touch_tracked_history(tmp_path):
+    assert settings(tmp_path).history_dir == tmp_path / "history"
+
+
+async def test_validated_target_keeps_cells_when_its_taxa_fail_to_resolve(tmp_path):
+    """One bad /v1/taxa lookup must not wipe a live plant from the site."""
+    from .conftest import fake_inat_handler
+
+    targets_dir = tmp_path / "targets"
+    targets_dir.mkdir()
+    (tmp_path / "prompts").symlink_to(ROOT / "prompts")
+    for f in (ROOT / "targets").glob("*.yaml"):
+        (targets_dir / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+    maple = (ROOT / "targets" / "maple.yaml").read_text(encoding="utf-8")
+    draft = targets_dir / "draft.yaml"
+    draft.write_text(maple.replace("id: maple", "id: draft", 1), encoding="utf-8")
+    s = settings(tmp_path, targets_dir=targets_dir, max_photos_per_run=200)
+    transport = httpx.MockTransport(fake_inat_handler)
+
+    def cells_of(target_id):
+        shards = (tmp_path / "out" / "shards").glob("*.json")
+        return [c for f in shards for c in json.loads(f.read_text())["targets"].get(target_id, [])]
+
+    await run(s, now=NOW, model=FakeModel(), http_transport=transport)
+    before = cells_of("draft")
+    assert before
+
+    # Still validated, but its taxon no longer resolves: the run skips it for now.
+    draft.write_text(
+        draft.read_text(encoding="utf-8").replace("name: Acer", "name: Nonexistus"),
+        encoding="utf-8",
+    )
+    await run(s, now=NOW, model=FakeModel(), http_transport=transport)
+    assert cells_of("draft") == before
+    assert cells_of("maple")

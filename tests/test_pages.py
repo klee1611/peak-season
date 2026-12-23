@@ -76,7 +76,8 @@ def test_language_homes_preset_their_language(site):
     assert '<html lang="en">' in root  # the root follows the visitor's own preference
     assert read(site, "ja/index.html").count('<html lang="ja" data-lang="ja">') == 1
     ja_home = read(site, "ja/index.html")
-    assert "<title>Peak Season｜近くの紅葉・桜の見頃が今わかる</title>" in ja_home
+    title = re.search(r"<title>(.*?)</title>", ja_home).group(1)
+    assert "紅葉" in title and "桜" in title  # localized, and tolerates more plants
     assert root.count("<!-- seo:start -->") == 1
 
 

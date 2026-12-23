@@ -158,6 +158,12 @@ The challenge closed on Oct 11, 2026. Commits since then, apart from the schedul
 - **Dec 22:** Added Google Analytics 4 visit tracking to all pages (and the CSP and privacy text
   updated accordingly).
 
+## Contributing
+
+New plants and seasonal moments are welcome. Each one is a YAML file in `targets/` and a prompt
+in `prompts/`, with no code changes. [CONTRIBUTING.md](CONTRIBUTING.md) walks through adding
+one, validating its prompt and opening a pull request.
+
 ## License
 
 Code: MIT. Photos and text belong to their authors and are shown under their own licenses.
