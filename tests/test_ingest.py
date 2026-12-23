@@ -188,3 +188,36 @@ async def test_demoted_target_cells_are_dropped_by_the_next_full_run(tmp_path):
 
 def test_ingest_tests_never_touch_tracked_history(tmp_path):
     assert settings(tmp_path).history_dir == tmp_path / "history"
+
+
+async def test_validated_target_keeps_cells_when_its_taxa_fail_to_resolve(tmp_path):
+    """One bad /v1/taxa lookup must not wipe a live plant from the site."""
+    from .conftest import fake_inat_handler
+
+    targets_dir = tmp_path / "targets"
+    targets_dir.mkdir()
+    (tmp_path / "prompts").symlink_to(ROOT / "prompts")
+    for f in (ROOT / "targets").glob("*.yaml"):
+        (targets_dir / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+    maple = (ROOT / "targets" / "maple.yaml").read_text(encoding="utf-8")
+    draft = targets_dir / "draft.yaml"
+    draft.write_text(maple.replace("id: maple", "id: draft", 1), encoding="utf-8")
+    s = settings(tmp_path, targets_dir=targets_dir, max_photos_per_run=200)
+    transport = httpx.MockTransport(fake_inat_handler)
+
+    def cells_of(target_id):
+        shards = (tmp_path / "out" / "shards").glob("*.json")
+        return [c for f in shards for c in json.loads(f.read_text())["targets"].get(target_id, [])]
+
+    await run(s, now=NOW, model=FakeModel(), http_transport=transport)
+    before = cells_of("draft")
+    assert before
+
+    # Still validated, but its taxon no longer resolves: the run skips it for now.
+    draft.write_text(
+        draft.read_text(encoding="utf-8").replace("name: Acer", "name: Nonexistus"),
+        encoding="utf-8",
+    )
+    await run(s, now=NOW, model=FakeModel(), http_transport=transport)
+    assert cells_of("draft") == before
+    assert cells_of("maple")

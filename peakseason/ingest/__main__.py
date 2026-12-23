@@ -208,9 +208,10 @@ async def run(
 
     covered_ids = set(results)
     if not target_filter:
-        # A full run owns every target: cells of skipped (unvalidated) targets are dropped, not
-        # carried forward, so a demoted target or committed preview data cannot linger.
-        covered_ids |= {t.id for t in all_targets}
+        # Cells of unvalidated targets are dropped, not carried forward, so a demoted target or
+        # committed preview data cannot linger. A validated target that produced no result this
+        # run (e.g. its taxa failed to resolve) keeps its cells until a run succeeds.
+        covered_ids |= {t.id for t in all_targets if not t.validated}
 
     def keep_existing(target_id: str, cell: dict) -> bool:
         """Keep cells outside this run's scope (other targets, or outside the dev bbox)."""
