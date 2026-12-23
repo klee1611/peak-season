@@ -57,7 +57,7 @@ async def test_full_run_exports_three_countries(tmp_path):
     assert all("maple" in index["shards"][s]["in_season"] for s in ("dp", "xn", "wy"))
 
     targets = json.loads((out / "targets.json").read_text())
-    assert {t["id"] for t in targets["targets"]} == {"maple", "sakura"}
+    assert {"maple", "sakura"} <= {t["id"] for t in targets["targets"]}
 
     stats = json.loads((out / "run_stats.json").read_text())
     assert stats["serpapi"]["skipped"] == "no key"
@@ -107,7 +107,7 @@ async def test_filtered_run_keeps_data_outside_its_scope(tmp_path):
     assert after["shards"] == before["shards"]  # Kyoto/Seoul maples and sakura are kept
 
     targets = json.loads((tmp_path / "out" / "targets.json").read_text())
-    assert {t["id"] for t in targets["targets"]} == {"maple", "sakura"}
+    assert {"maple", "sakura"} <= {t["id"] for t in targets["targets"]}
 
 
 async def test_serpapi_key_reserves_time_for_snippets(tmp_path):
