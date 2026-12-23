@@ -121,3 +121,33 @@ async def test_serpapi_key_reserves_time_for_snippets(tmp_path):
         text_reserve_min=20,
     )
     assert model.photo_calls == 0
+
+
+async def test_unvalidated_target_costs_nothing_in_a_full_run(tmp_path):
+    """A merged but unvalidated target is hidden on the site, so production must skip it."""
+    from .conftest import fake_inat_handler
+
+    targets_dir = tmp_path / "targets"
+    targets_dir.mkdir()
+    (tmp_path / "prompts").symlink_to(ROOT / "prompts")  # prompt paths are relative to the root
+    for f in (ROOT / "targets").glob("*.yaml"):
+        (targets_dir / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+    draft = (ROOT / "targets" / "maple.yaml").read_text(encoding="utf-8")
+    draft = draft.replace("id: maple", "id: draft", 1)
+    draft = draft.replace("validated: true", "validated: false")
+    (targets_dir / "draft.yaml").write_text(draft, encoding="utf-8")
+
+    s = settings(tmp_path, targets_dir=targets_dir, max_photos_per_run=200)
+    transport = httpx.MockTransport(fake_inat_handler)
+    full, preview = FakeModel(), FakeModel()
+
+    await run(s, now=NOW, model=full, http_transport=transport)
+    stats = json.loads((tmp_path / "out" / "run_stats.json").read_text())
+    assert "draft" not in stats["targets"]
+    assert {"maple", "sakura"} <= set(stats["targets"])
+
+    # Naming it explicitly (the contributor's local preview) still runs it.
+    await run(s, "draft", now=NOW, model=preview, http_transport=transport)
+    stats = json.loads((tmp_path / "out" / "run_stats.json").read_text())
+    assert set(stats["targets"]) == {"draft"}
+    assert preview.photo_calls > 0

@@ -140,7 +140,9 @@ classification cache key, so an unchanged version keeps the old cached answers.
 
 ### 7. Leave the target unvalidated
 
-Keep `validated: false` in your pull request.
+Keep `validated: false` in your pull request. An unvalidated target is safe to merge: the
+scheduled ingest skips it (no model time, no SerpApi searches) and the site hides it. It only
+runs when named with `--target`, as in "Preview locally" below.
 
 ## Validate the prompt
 
