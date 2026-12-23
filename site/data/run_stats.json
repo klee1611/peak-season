@@ -1,59 +1,63 @@
 {
   "classification": {
-    "candidates_uncached": 24,
-    "cells_classified_this_run": 9,
-    "classified_this_run": 15,
-    "latency_s_max": 32.22,
-    "latency_s_median": 22.89,
-    "planned": 15,
-    "skipped_for_next_run": 9
+    "candidates_uncached": 44,
+    "cells_classified_this_run": 18,
+    "classified_this_run": 30,
+    "latency_s_max": 61.52,
+    "latency_s_median": 41.81,
+    "planned": 30,
+    "skipped_for_next_run": 14
   },
-  "duration_s": 1156.2,
+  "duration_s": 1270.9,
   "files_changed": [
     "index.json",
-    "shards/cb.json",
+    "shards/4r.json",
+    "shards/9p.json",
+    "shards/9q.json",
+    "shards/9v.json",
+    "shards/c2.json",
     "shards/dh.json",
+    "shards/dj.json",
+    "shards/dn.json",
+    "shards/dq.json",
     "shards/dr.json",
-    "shards/k3.json",
-    "shards/u0.json",
+    "shards/gc.json",
+    "shards/rc.json",
+    "shards/sr.json",
     "shards/u2.json",
-    "shards/ws.json",
-    "shards/xn.json"
+    "shards/uc.json"
   ],
   "history_changed": true,
   "model": "gemma4:e2b-it-qat",
   "pages_changed": 132,
   "serpapi": {
-    "allowed": 10,
-    "cached": 15,
-    "calls": 10,
+    "cached": 25,
+    "calls": 0,
     "planned": 25,
-    "searches_left_at_start": 116,
-    "skipped_for_budget": 0,
     "text_reports": 117,
     "text_reports_with_stage": 16
   },
-  "started_at": "2026-12-23T15:13:32Z",
+  "started_at": "2026-12-23T21:19:28Z",
   "targets": {
     "maple": {
       "annotation_signals": 9,
-      "cells_exported": 207,
-      "cells_seen": 471,
-      "cells_with_stage": 31,
+      "cells_exported": 199,
+      "cells_seen": 486,
+      "cells_with_stage": 32,
       "go_now_cells": 13,
-      "observations_fetched": 761,
-      "reports_usable": 726,
-      "with_displayable_photo": 626
+      "observations_fetched": 792,
+      "reports_usable": 756,
+      "with_displayable_photo": 650
     },
     "sakura": {
       "annotation_signals": 0,
-      "cells_exported": 9,
-      "cells_seen": 36,
-      "cells_with_stage": 2,
-      "go_now_cells": 2,
-      "observations_fetched": 49,
-      "reports_usable": 47,
-      "with_displayable_photo": 38
+      "cells_exported": 11,
+      "cells_seen": 38,
+      "cells_with_stage": 3,
+      "go_now_cells": 3,
+      "observations_fetched": 59,
+      "reports_usable": 57,
+      "with_displayable_photo": 48
     }
   }
 }
