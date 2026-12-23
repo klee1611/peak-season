@@ -89,7 +89,8 @@ check all of it).
   `# version: N` line; the version is part of the cache key, so bump it when a prompt changes.
 - **A target is shown only when `validated: true`** in its YAML, set by hand after
   `python -m peakseason.validate --target <id>` reaches ≥70% coarse-stage agreement on ≥20 photos
-  (record results in NOTES.md).
+  (record results in NOTES.md). Until then, full ingest runs skip it (no model calls or SerpApi
+  searches) and drop any cells it had; `--target <id>` still runs it, to preview a new plant locally.
 
 ## Site rules
 
