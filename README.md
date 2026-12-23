@@ -113,8 +113,9 @@ GitHub disables scheduled workflows in public repos after 60 days without reposi
 - Place names are cleaned so that street addresses and postcodes never reach the UI.
 - Only official, documented APIs are used (iNaturalist API, SerpApi). No scraping of closed
   platforms.
-- The site uses no third-party fonts or frameworks. It loads Google Analytics (GA4), which sets
-  cookies, to measure traffic.
+- The site uses no third-party fonts or frameworks. It counts visits with Google Analytics (GA4),
+  but only after the visitor allows it in a small banner: until then gtag.js is not loaded, no
+  request goes to Google and no cookie is set. "Cookie settings" in the footer changes the choice.
 
 **Known limit:** several photos from the same person count as several reports (often one tree
 photographed a few times), so one account can make a place show a stage. Gemma still has to
@@ -139,15 +140,16 @@ demo/         the demo video: Playwright clips of the live site, captions and ti
 
 - More seasonal moments, each just a YAML file plus a prompt: plum blossoms, tulips, lavender,
   sunflowers, tamaracks, ginkgo (yellow), lupins.
-- More UI languages. English, Japanese, Korean and Traditional Chinese are in; a language is one
-  entry in the `I18N` dictionary in `site/app.js` plus `local_labels` in each target's YAML.
+- More UI languages. English, Japanese, Korean and Traditional Chinese are in; a language is an
+  entry in `I18N` (`site/app.js`), `TEXT` (`peakseason/pages.py`) and `STRINGS`
+  (`site/consent.js`), plus `local_labels` in each target's YAML.
 - "Make a day of it": nearby outdoor events for famous spots (Ticketmaster, SerpApi events).
 - A "data may be stale" notice if the last run is more than 5 days old.
 
 ## Changes after the challenge deadline
 
-The challenge closed on Oct 11, 2026. Commits since then, apart from the scheduled
-`data: ingest run` commits:
+The challenge closed on Oct 11, 2026. The main changes since then are listed below; the git
+log and pull requests have the full history.
 
 - **Oct 25:** UX fixes from a usability audit (empty states that point to the closest peak,
   famous spots in the place picker, Directions above the photo, radius labelled in the chosen
@@ -155,8 +157,8 @@ The challenge closed on Oct 11, 2026. Commits since then, apart from the schedul
 - **Oct 25:** Security hardening (API keys kept out of error messages, `certifi` update, GitHub
   Actions pinned to commit SHAs, Ollama installed from a hash-checked release, tighter CSP).
 - **Oct 25:** Demo video and the `demo/` scripts that build it, embedded in this README.
-- **Dec 22:** Added Google Analytics 4 visit tracking to all pages (and the CSP and privacy text
-  updated accordingly).
+- **Dec 22:** Added Google Analytics 4 visit tracking to all pages, loaded only after the visitor
+  opts in (consent banner in four languages; CSP and privacy text updated accordingly).
 
 ## Contributing
 
