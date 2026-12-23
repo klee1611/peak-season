@@ -4198,6 +4198,12 @@
   }
  },
  "2026-12-23": {
+  "arashiyama": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
   "brooklyn-botanic-garden": {
    "sakura": {
     "reports": 1,
@@ -4214,16 +4220,28 @@
     "stage": "not_enough_reports"
    }
   },
+  "fushoushan-farm": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
   "mount-royal-park": {
    "maple": {
     "reports": 1,
     "stage": "not_enough_reports"
    }
   },
+  "mount-takao": {
+   "maple": {
+    "reports": 2,
+    "stage": "peak"
+   }
+  },
   "shinjuku-gyoen": {
    "maple": {
-    "reports": 1,
-    "stage": "not_enough_reports"
+    "reports": 3,
+    "stage": "peak"
    },
    "sakura": {
     "reports": 4,
