@@ -4350,12 +4350,6 @@
     "stage": "full_bloom"
    }
   },
-  "central-park": {
-   "sakura": {
-    "reports": 1,
-    "stage": "not_enough_reports"
-   }
-  },
   "fushoushan-farm": {
    "maple": {
     "reports": 1,
@@ -4370,20 +4364,26 @@
   },
   "mount-takao": {
    "maple": {
-    "reports": 2,
-    "stage": "peak"
+    "reports": 1,
+    "stage": "not_enough_reports"
    }
   },
-  "shinjuku-gyoen": {
+  "philosopher-s-path": {
    "maple": {
-    "reports": 3,
-    "stage": "peak"
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "stanley-park": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
    }
   },
   "t-fuku-ji": {
    "maple": {
-    "reports": 2,
-    "stage": "peak"
+    "reports": 1,
+    "stage": "not_enough_reports"
    }
   },
   "ueno-park": {
