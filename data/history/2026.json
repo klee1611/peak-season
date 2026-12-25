@@ -4330,5 +4330,67 @@
     "stage": "not_enough_reports"
    }
   }
+ },
+ "2026-12-25": {
+  "alishan": {
+   "sakura": {
+    "reports": 2,
+    "stage": "full_bloom"
+   }
+  },
+  "arashiyama": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "brooklyn-botanic-garden": {
+   "sakura": {
+    "reports": 2,
+    "stage": "full_bloom"
+   }
+  },
+  "central-park": {
+   "sakura": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "fushoushan-farm": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "mount-royal-park": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "mount-takao": {
+   "maple": {
+    "reports": 2,
+    "stage": "peak"
+   }
+  },
+  "shinjuku-gyoen": {
+   "maple": {
+    "reports": 3,
+    "stage": "peak"
+   }
+  },
+  "t-fuku-ji": {
+   "maple": {
+    "reports": 2,
+    "stage": "peak"
+   }
+  },
+  "ueno-park": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  }
  }
 }
