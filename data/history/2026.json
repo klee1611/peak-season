@@ -4396,8 +4396,8 @@
  "2026-12-26": {
   "alishan": {
    "sakura": {
-    "reports": 2,
-    "stage": "full_bloom"
+    "reports": 1,
+    "stage": "not_enough_reports"
    }
   },
   "brooklyn-botanic-garden": {
