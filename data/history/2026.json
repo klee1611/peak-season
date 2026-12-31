@@ -4666,6 +4666,12 @@
     "stage": "not_enough_reports"
    }
   },
+  "lake-ch-zenji-nikk": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
   "mount-takao": {
    "maple": {
     "reports": 1,
@@ -4681,7 +4687,7 @@
   "t-fuku-ji": {
    "maple": {
     "reports": 2,
-    "stage": "peak"
+    "stage": "past_peak"
    }
   },
   "ueno-park": {
