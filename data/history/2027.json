@@ -36,5 +36,37 @@
     "stage": "not_enough_reports"
    }
   }
+ },
+ "2027-01-02": {
+  "alishan": {
+   "sakura": {
+    "reports": 3,
+    "stage": "full_bloom"
+   }
+  },
+  "brooklyn-botanic-garden": {
+   "sakura": {
+    "reports": 2,
+    "stage": "first_bloom"
+   }
+  },
+  "high-park": {
+   "sakura": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  },
+  "shinjuku-gyoen": {
+   "maple": {
+    "reports": 2,
+    "stage": "past_peak"
+   }
+  },
+  "ueno-park": {
+   "maple": {
+    "reports": 1,
+    "stage": "not_enough_reports"
+   }
+  }
  }
 }
